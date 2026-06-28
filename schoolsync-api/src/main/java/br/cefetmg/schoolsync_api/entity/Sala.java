@@ -50,4 +50,7 @@ public class Sala {
 
     @OneToMany(mappedBy = "sala", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Atividade> atividades = new HashSet<>();
+
+    @OneToMany(mappedBy = "sala", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Grupo> grupos = new ArrayList<>();
 }
