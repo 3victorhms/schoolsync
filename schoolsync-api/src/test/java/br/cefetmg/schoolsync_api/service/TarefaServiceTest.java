@@ -28,6 +28,7 @@ import br.cefetmg.schoolsync_api.dto.tarefa.TarefaStatusDTO;
 import br.cefetmg.schoolsync_api.entity.Atividade;
 import br.cefetmg.schoolsync_api.entity.Grupo;
 import br.cefetmg.schoolsync_api.entity.GrupoMembro;
+import br.cefetmg.schoolsync_api.entity.Materia;
 import br.cefetmg.schoolsync_api.entity.Sala;
 import br.cefetmg.schoolsync_api.entity.Tarefa;
 import br.cefetmg.schoolsync_api.entity.Usuario;
@@ -71,6 +72,7 @@ class TarefaServiceTest {
         atividade = new Atividade();
         atividade.setId("atividade-1");
         atividade.setSala(sala);
+        atividade.setMateria(new Materia("materia-1", "História", sala));
         atividade.setDataEntrega(LocalDate.now().plusDays(10));
     }
 
