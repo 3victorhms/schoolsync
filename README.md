@@ -22,7 +22,7 @@ Funciona no Android e no navegador (https://ppschoolsync.netlify.app). A API fic
 ## Tecnologias
 
 - Angular 20 e Ionic 8, em TypeScript e SCSS
-- Capacitor 8 (Android), com os plugins Preferences, Push Notifications, Filesystem, Share, Clipboard, Haptics, Keyboard e Status Bar
+- Capacitor 8 (Android), com os plugins App, Preferences, Push Notifications, Filesystem, Share, Clipboard, Haptics, Keyboard e Status Bar
 - `@capgo/capacitor-social-login` pro login com Google
 - Firebase Cloud Messaging para o push
 - jsPDF para o boletim em PDF
@@ -70,4 +70,4 @@ A versão web é publicada pelo Netlify, que faz o `npm install` e o build sozin
 
 ## Autores
 
-Projeto feito pelos alunos Victor Hugo Mendes Soares e Marcos Daniel Vieira Benedito com fins acadêmicos CEFET-MG Campus Timóteo
+Projeto feito pelos alunos Victor Hugo Mendes Soares e Marcos Daniel Vieira Benedito, com fins acadêmicos, no CEFET-MG campus Timóteo.
