@@ -137,7 +137,7 @@ http://localhost:8080/swagger-ui/index.html
 
 ```
 schoolsync-api/src/main/java/br/cefetmg/schoolsync_api
-├── config       configurações (Firebase, Cloudinary, recuperação de senha, Google)
+├── config       configurações (Firebase, Cloudinary, recuperação de senha, Google e respostas só em JSON)
 ├── controller   rotas REST
 ├── dto          objetos de entrada e saída
 ├── entity       entidades JPA
