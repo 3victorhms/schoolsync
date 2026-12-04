@@ -125,7 +125,15 @@ node scripts/popular-dados-demo.mjs --senha SENHA_DO_LIDER
 
 Por padrão ele usa a API publicada; para a API local, acrescente `--api http://localhost:8080`. Se a sala DS3 já existir, o script para sem duplicar nada.
 
-Para ter uma conta de cada perfil, rode `scripts/contas-admin-e-usuario.sql` no editor SQL do Neon: ele cria `vhadmin@gmail.com` (ADMIN) e `vhusuario@gmail.com` (USUARIO). O primeiro admin só pode ser criado pelo banco, de propósito. Depois disso, um ADMIN promove ou rebaixa outras contas por `PUT /admin/usuarios/{id}/perfil` com `{"perfil": "ADMIN"}` ou `{"perfil": "USUARIO"}` (ou pelo botão no painel do administrador do app). Ninguém pode mudar o próprio perfil.
+Para ter uma conta de cada perfil, troque as duas senhas no começo de `scripts/contas-admin-e-usuario.sql` e rode o arquivo no editor SQL do Neon: ele cria `vhadmin@gmail.com` (ADMIN) e `vhusuario@gmail.com` (USUARIO). O script não roda enquanto as senhas não forem trocadas, e elas não devem ir para o repositório. O primeiro admin só pode ser criado pelo banco, de propósito. Depois disso, um ADMIN promove ou rebaixa outras contas por `PUT /admin/usuarios/{id}/perfil` com `{"perfil": "ADMIN"}` ou `{"perfil": "USUARIO"}` (ou pelo botão no painel do administrador do app). Ninguém pode mudar o próprio perfil.
+
+## Insomnia
+
+A coleção `SchoolSync_Insomnia.json` tem as requisições na ordem de uma demonstração (cadastro e login, perfis de acesso, modo manutenção, salas, atividades, caderno, comentários, boletim e grupos). Antes de rodar, preencha `senha_usuario` e `senha_admin` no ambiente base e escolha o ambiente `Local` ou `Render (nuvem)`.
+
+## Documentação
+
+Os diagramas (casos de uso, classes e modelo de dados), o DBML e o SQL do banco ficam em [`docs/`](docs/).
 
 ## Swagger
 

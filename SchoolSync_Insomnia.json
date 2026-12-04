@@ -25,9 +25,9 @@
       "modified": 1,
       "data": {
         "email_usuario": "aluno.demo@schoolsync.com",
-        "senha_usuario": "senhaAluno123",
+        "senha_usuario": "",
         "email_admin": "admin.demo@schoolsync.com",
-        "senha_admin": "senhaAdmin123",
+        "senha_admin": "",
         "token_usuario": "{% response 'body', 'req_ss_05', 'b64::JC50b2tlbg==::46b', 'no-history', 60 %}",
         "token_admin": "{% response 'body', 'req_ss_06', 'b64::JC50b2tlbg==::46b', 'no-history', 60 %}",
         "sala_id": "{% response 'body', 'req_ss_13', 'b64::JC5pZA==::46b', 'never', 60 %}",
