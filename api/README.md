@@ -66,7 +66,7 @@ Testes (usam H2 em memória, sem acessar o banco real):
 ./mvnw test
 ```
 
-Os mesmos testes rodam no GitHub Actions a cada push (`.github/workflows/testes.yml`).
+Os mesmos testes rodam no GitHub Actions a cada push que muda a pasta `api/` (`.github/workflows/testes-api.yml`, na raiz do repositório).
 
 ## Docker
 
@@ -133,7 +133,7 @@ A coleção `SchoolSync_Insomnia.json` tem as requisições na ordem de uma demo
 
 ## Documentação
 
-Os diagramas (casos de uso, classes e modelo de dados), o DBML e o SQL do banco ficam em [`docs/`](docs/).
+Os diagramas (casos de uso, classes e modelo de dados), o DBML e o SQL do banco ficam na pasta [`docs/`](../docs/), na raiz do repositório.
 
 ## Swagger
 
