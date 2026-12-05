@@ -4,14 +4,16 @@ name: Testes da API
 
 on:
   push:
+    paths: ['api/**', '.github/workflows/testes-api.yml']
   pull_request:
+    paths: ['api/**', '.github/workflows/testes-api.yml']
 
 jobs:
   testes:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: schoolsync-api
+        working-directory: api/schoolsync-api
 
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +24,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-          cache-dependency-path: schoolsync-api/pom.xml
+          cache-dependency-path: api/schoolsync-api/pom.xml
 
       - name: Rodar os testes
         run: |

@@ -2,7 +2,7 @@
 
 O SchoolSync é um app pra turma organizar junto as atividades da escola. A turma cria uma sala, todo mundo cadastra as atividades e provas, e cada aluno acompanha os prazos num calendário, divide os trabalhos em grupo e controla o próprio boletim.
 
-Funciona no Android e no navegador (https://ppschoolsync.netlify.app). A API fica no repositório [`schoolsync-api`](https://github.com/3victorhms/schoolsync-api), e os diagramas do sistema (casos de uso, classes e modelo de dados) ficam na pasta [`docs/`](https://github.com/3victorhms/schoolsync-api/tree/main/docs) dela.
+Funciona no Android e no navegador (https://ppschoolsync.netlify.app). A API fica na pasta [`api/`](../api/), e os diagramas do sistema (casos de uso, classes e modelo de dados) ficam na pasta [`docs/`](../api/docs/) dela.
 
 ## Funcionalidades
 
