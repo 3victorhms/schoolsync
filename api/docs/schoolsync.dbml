@@ -1,0 +1,228 @@
+// SchoolSync - modelo de dados (gerado a partir das entidades JPA do schoolsync-api)
+
+Table tb_usuario {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  nome varchar(150) [not null, note: 'Nome do usuário']
+  email varchar(200) [not null, unique, note: 'E-mail de login (único)']
+  senha varchar(255) [not null, note: 'Hash BCrypt da senha']
+  foto text [note: 'Endereço da foto de perfil']
+  ativo boolean [not null, default: true, note: 'Indica se a conta está ativa (padrão: true)']
+  perfil varchar(20) [not null, default: 'USUARIO', note: 'Perfil de acesso: USUARIO ou ADMIN']
+  credenciais_alteradas_em timestamp [note: 'Data da última troca de e-mail ou senha']
+  google_id varchar(64) [unique, note: 'Id da conta Google ligada (nulo se nunca entrou com Google)']
+  Note: 'Contas de usuário.'
+}
+
+Table tb_sala {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  nome varchar(150) [not null, note: 'Nome da sala']
+  codigo_convite varchar(6) [not null, unique, note: 'Código para entrar na sala (único)']
+  tipo_periodo varchar(20) [not null, note: 'Divisão do ano: BIMESTRE, TRIMESTRE ou SEMESTRE']
+  id_lider varchar(255) [not null, note: 'FK para tb_usuario: líder da sala']
+  Note: 'Salas de aula.'
+}
+
+Table tb_membros {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  id_sala varchar(255) [not null, note: 'FK para tb_sala']
+  id_usuario varchar(255) [not null, note: 'FK para tb_usuario']
+  data_entrada timestamp [not null, note: 'Data de entrada na sala']
+
+  indexes {
+    (id_sala, id_usuario) [unique]
+  }
+  Note: 'Membros de cada sala.'
+}
+
+Table tb_materia {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  nome varchar(100) [not null, note: 'Nome da matéria']
+  id_sala varchar(255) [not null, note: 'FK para tb_sala']
+  Note: 'Matérias de cada sala.'
+}
+
+Table tb_periodo {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  ordem integer [not null, note: 'Número do período (1º, 2º, ...)']
+  data_inicio date [not null, note: 'Início do período']
+  data_fim date [not null, note: 'Fim do período']
+  pontuacao_maxima "double precision" [not null, note: 'Pontos máximos por matéria no período']
+  id_sala varchar(255) [not null, note: 'FK para tb_sala']
+  Note: 'Períodos letivos de cada sala.'
+}
+
+Table tb_atividade {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  titulo varchar(150) [not null, note: 'Título da atividade']
+  descricao varchar(1000) [note: 'Descrição da atividade']
+  data_entrega date [not null, note: 'Data de entrega']
+  valor "double precision" [not null, note: 'Valor em pontos (até 15)']
+  id_materia varchar(255) [not null, note: 'FK para tb_materia']
+  id_periodo varchar(255) [not null, note: 'FK para tb_periodo']
+  id_sala varchar(255) [not null, note: 'FK para tb_sala']
+  criada_por varchar(255) [not null, note: 'FK para tb_usuario: autor da atividade']
+  Note: 'Atividades cadastradas nas salas.'
+}
+
+Table tb_caderno {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  id_atividade varchar(255) [not null, note: 'FK para tb_atividade']
+  id_usuario varchar(255) [not null, note: 'FK para tb_usuario']
+  status varchar(20) [not null, note: 'nao_iniciada, em_andamento ou concluido']
+  data_adicionado timestamp [not null, note: 'Data em que a atividade entrou no caderno']
+
+  indexes {
+    (id_atividade, id_usuario) [unique]
+  }
+  Note: 'Atividades no caderno de cada usuário.'
+}
+
+Table tb_comentario {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  texto varchar(1000) [not null, note: 'Texto do comentário']
+  data_criacao timestamp [not null, note: 'Data do comentário']
+  id_atividade varchar(255) [not null, note: 'FK para tb_atividade']
+  id_usuario varchar(255) [not null, note: 'FK para tb_usuario: autor']
+  id_comentario_pai varchar(255) [note: 'FK para tb_comentario: comentário respondido']
+  Note: 'Comentários e respostas nas atividades.'
+}
+
+Table tb_grupo {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  nome varchar(150) [not null, note: 'Nome do grupo']
+  codigo_convite varchar(6) [not null, unique, note: 'Código para entrar no grupo (único)']
+  id_sala varchar(255) [not null, note: 'FK para tb_sala']
+  id_criador varchar(255) [not null, note: 'FK para tb_usuario: líder do grupo']
+  Note: 'Grupos dentro das salas.'
+}
+
+Table tb_grupo_membro {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  id_grupo varchar(255) [not null, note: 'FK para tb_grupo']
+  id_usuario varchar(255) [not null, note: 'FK para tb_usuario']
+  data_entrada timestamp [not null, note: 'Data de entrada no grupo']
+
+  indexes {
+    (id_grupo, id_usuario) [unique]
+  }
+  Note: 'Membros de cada grupo.'
+}
+
+Table tb_tarefa {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  titulo varchar(150) [not null, note: 'Título da tarefa']
+  status varchar(20) [not null, note: 'pendente, em_andamento ou concluido']
+  data_criacao timestamp [not null, note: 'Data de criação']
+  prazo date [note: 'Prazo da tarefa']
+  id_grupo varchar(255) [not null, note: 'FK para tb_grupo']
+  id_atividade varchar(255) [not null, note: 'FK para tb_atividade']
+  id_usuario_atribuido varchar(255) [not null, note: 'FK para tb_usuario: responsável']
+  id_criador varchar(255) [not null, note: 'FK para tb_usuario: quem criou a tarefa']
+  Note: 'Tarefas atribuídas nos grupos.'
+}
+
+Table tb_nota {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  id_usuario varchar(255) [not null, note: 'FK para tb_usuario']
+  id_sala varchar(255) [not null, note: 'FK para tb_sala']
+  id_materia varchar(255) [not null, note: 'FK para tb_materia']
+  id_periodo varchar(255) [not null, note: 'FK para tb_periodo']
+  id_atividade varchar(255) [note: 'FK para tb_atividade (vazio na nota avulsa)']
+  descricao varchar(150) [note: 'Descrição da avaliação (nota avulsa)']
+  valor_obtido "double precision" [not null, note: 'Nota obtida']
+  valor_maximo "double precision" [not null, note: 'Valor da avaliação']
+  data date [not null, note: 'Data da avaliação']
+  data_registro timestamp [not null, note: 'Data do lançamento']
+
+  indexes {
+    (id_usuario, id_atividade) [unique]
+  }
+  Note: 'Notas do boletim de cada usuário.'
+}
+
+Table tb_notificacao {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  tipo varchar(30) [not null, note: 'Tipo da notificação (ATIVIDADE, TAREFA, GRUPO, LEMBRETE_ATIVIDADE, ...)']
+  titulo varchar(150) [not null, note: 'Título']
+  mensagem varchar(500) [not null, note: 'Texto da notificação']
+  lido boolean [not null, note: 'Indica se já foi lida']
+  horario timestamp [not null, note: 'Data e hora de envio']
+  target_id varchar(64) [note: 'Id da atividade, do grupo ou da tarefa que a notificação abre']
+  id_usuario varchar(255) [not null, note: 'FK para tb_usuario: destinatário']
+  Note: 'Notificações enviadas aos usuários.'
+}
+
+Table tb_notificacao_configuracao {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  id_usuario varchar(255) [not null, unique, note: 'FK para tb_usuario (única)']
+  no_aplicativo boolean [not null, note: 'Notificações no aplicativo ativas']
+  push boolean [not null, note: 'Notificações push ativas']
+  lembrete_dias integer [not null, note: 'Antecedência dos lembretes em dias (1, 3 ou 7)']
+  Note: 'Preferências de notificação de cada usuário.'
+}
+
+Table tb_dispositivo_push {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  usuario_id varchar(255) [not null, note: 'FK para tb_usuario']
+  token varchar(512) [not null, unique, note: 'Token do aparelho no Firebase (único)']
+  plataforma varchar(20) [not null, note: 'ANDROID ou IOS']
+  atualizado_em timestamp [not null, note: 'Data da última atualização']
+
+  indexes {
+    usuario_id [name: 'idx_dispositivo_push_usuario']
+  }
+  Note: 'Aparelhos registrados para receber notificações push.'
+}
+
+Table tb_codigo_recuperacao_senha {
+  id varchar(255) [pk, note: 'Chave primária (UUID)']
+  usuario_id varchar(255) [not null, note: 'FK para tb_usuario (apagado junto com o usuário)']
+  codigo_hash varchar(100) [not null, note: 'Hash BCrypt do código de 6 dígitos enviado por e-mail']
+  criado_em timestamp [not null, note: 'Data do pedido']
+  expira_em timestamp [not null, note: 'Fim da validade (padrão: 15 minutos depois do pedido)']
+  tentativas integer [not null, note: 'Tentativas erradas (o código é descartado depois de 5)']
+  Note: 'Códigos de recuperação de senha.'
+}
+
+Table tb_configuracao_sistema {
+  id varchar(20) [pk, note: 'Chave da configuração (só existe a linha "geral")']
+  manutencao boolean [not null, note: 'Modo manutenção ligado']
+  mensagem varchar(300) [note: 'Mensagem mostrada na tela de manutenção']
+  previsao varchar(60) [note: 'Previsão de volta, em texto livre']
+  alterado_em timestamp [note: 'Data da última mudança']
+  alterado_por varchar(150) [note: 'Nome do administrador que fez a última mudança']
+  Note: 'Configurações gerais do sistema (modo manutenção).'
+}
+
+// Relacionamentos
+Ref: tb_sala.id_lider > tb_usuario.id
+Ref: tb_membros.id_sala > tb_sala.id
+Ref: tb_membros.id_usuario > tb_usuario.id
+Ref: tb_materia.id_sala > tb_sala.id
+Ref: tb_periodo.id_sala > tb_sala.id
+Ref: tb_atividade.id_materia > tb_materia.id
+Ref: tb_atividade.id_periodo > tb_periodo.id
+Ref: tb_atividade.id_sala > tb_sala.id
+Ref: tb_atividade.criada_por > tb_usuario.id
+Ref: tb_caderno.id_atividade > tb_atividade.id
+Ref: tb_caderno.id_usuario > tb_usuario.id
+Ref: tb_comentario.id_atividade > tb_atividade.id
+Ref: tb_comentario.id_usuario > tb_usuario.id
+Ref: tb_comentario.id_comentario_pai > tb_comentario.id
+Ref: tb_grupo.id_sala > tb_sala.id
+Ref: tb_grupo.id_criador > tb_usuario.id
+Ref: tb_grupo_membro.id_grupo > tb_grupo.id
+Ref: tb_grupo_membro.id_usuario > tb_usuario.id
+Ref: tb_tarefa.id_grupo > tb_grupo.id
+Ref: tb_tarefa.id_atividade > tb_atividade.id
+Ref: tb_tarefa.id_usuario_atribuido > tb_usuario.id
+Ref: tb_tarefa.id_criador > tb_usuario.id
+Ref: tb_nota.id_usuario > tb_usuario.id
+Ref: tb_nota.id_sala > tb_sala.id
+Ref: tb_nota.id_materia > tb_materia.id
+Ref: tb_nota.id_periodo > tb_periodo.id
+Ref: tb_nota.id_atividade > tb_atividade.id
+Ref: tb_notificacao.id_usuario > tb_usuario.id
+Ref: tb_dispositivo_push.usuario_id > tb_usuario.id
+Ref: tb_codigo_recuperacao_senha.usuario_id > tb_usuario.id [delete: cascade]
+Ref: tb_usuario.id - tb_notificacao_configuracao.id_usuario // um para um
