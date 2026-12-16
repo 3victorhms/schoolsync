@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import {
   IonContent, IonHeader, IonTitle, IonToolbar,
-  IonIcon
+  IonIcon, IonButtons
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { homeOutline, trophyOutline, personOutline, logOutOutline, bookOutline, timeOutline, checkmarkCircleOutline, calendarOutline, peopleOutline, starOutline, sunnyOutline, moonOutline, trashOutline, notificationsOutline, chevronForwardOutline, shieldCheckmarkOutline, phonePortraitOutline } from 'ionicons/icons';
@@ -18,6 +18,7 @@ import { ConfirmacaoService } from 'src/app/services/confirmacao.service';
 import { NotificacaoPushService } from 'src/app/services/notificacao-push.service';
 import { finalize } from 'rxjs';
 import { mostrarAviso } from 'src/app/utils/aviso.util';
+import { BotaoNotificacoesComponent } from 'src/app/components/botao-notificacoes/botao-notificacoes.component';
 
 @Component({
   selector: 'app-perfil',
@@ -25,6 +26,8 @@ import { mostrarAviso } from 'src/app/utils/aviso.util';
   styleUrls: ['./perfil.page.scss'],
   standalone: true,
   imports: [
+    IonButtons,
+    BotaoNotificacoesComponent,
     IonContent, IonHeader, IonTitle, IonToolbar,
     IonIcon,
     CommonModule,

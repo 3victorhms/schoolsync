@@ -17,6 +17,7 @@ import { calcularUrgencia, classeUrgencia, compararPorEntrega, deveArquivar, ord
 import { labelPontos } from 'src/app/utils/pontos.util';
 import { formatarDataCurta, parsearData } from 'src/app/utils/data.util';
 import { AtividadeItemComponent } from 'src/app/components/atividade-item/atividade-item.component';
+import { BotaoNotificacoesComponent } from 'src/app/components/botao-notificacoes/botao-notificacoes.component';
 import { criarRecarregadorDeAba } from 'src/app/utils/recarregar-aba.util';
 import { periodoAtual, situacaoPeriodo } from 'src/app/utils/periodo.util';
 import { AnaliseSemana, analisarSemana, rotuloDia } from 'src/app/utils/semana.util';
@@ -45,7 +46,7 @@ interface SecaoAgenda {
   templateUrl: './inicio.page.html',
   styleUrls: ['./inicio.page.scss', './inicio-painel.scss'],
   standalone: true,
-  imports: [IonIcon, IonCard, IonCardContent, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, RouterLink, AtividadeItemComponent]
+  imports: [IonIcon, IonCard, IonCardContent, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, RouterLink, AtividadeItemComponent, BotaoNotificacoesComponent]
 })
 export class InicioPage implements OnInit {
 
@@ -62,9 +63,7 @@ export class InicioPage implements OnInit {
   dataSelecionada: Date = new Date();
   mesAtual: string = '';
   dataAtual: Date = new Date();
-  notificacoesNaoLidas = 0;
   atividadesCalendario: AtividadeModel[] = [];
-  private notificacoesSubscription?: Subscription;
 
   filtro: FiltroAgenda = 'caderno';
   carregandoAgenda = true;
@@ -105,12 +104,8 @@ export class InicioPage implements OnInit {
 
   ionViewWillEnter() {
     this.recarregador.executar();
-    this.notificacaoService.listar().subscribe({ error: () => this.notificacoesNaoLidas = 0 });
+    this.notificacaoService.listar().subscribe({ error: () => undefined });
     this.notificacaoService.conectar();
-    this.notificacoesSubscription?.unsubscribe();
-    this.notificacoesSubscription = this.notificacaoService.naoLidas$.subscribe(quantidade => {
-      this.notificacoesNaoLidas = quantidade;
-    });
   }
 
   ngOnDestroy() {
@@ -118,7 +113,6 @@ export class InicioPage implements OnInit {
   }
 
   ionViewWillLeave() {
-    this.notificacoesSubscription?.unsubscribe();
   }
 
   gerarCalendario() {

@@ -295,3 +295,13 @@
         margin-top: 0;
     }
 }
+
+// rótulo fixo acima de cada campo (o placeholder some quando a pessoa digita)
+.campo-rotulo {
+    display: block;
+    margin: 0 0 6px 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--app-text-soft);
+    cursor: pointer;
+}

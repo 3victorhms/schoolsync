@@ -27,22 +27,28 @@
 
       <form [formGroup]="formGroup" (ngSubmit)="salvar()">
 
-        <ion-input type="text" formControlName="nome" placeholder="Seu nome" class="custom-input"
+        <label class="campo-rotulo" id="rotulo-cadastro-nome" (click)="campoNome.setFocus()">Nome</label>
+        <ion-input #campoNome type="text" formControlName="nome" placeholder="Como a turma te chama" class="custom-input"
+          aria-labelledby="rotulo-cadastro-nome" autocomplete="name"
           [class.campo-invalido]="campoInvalido('nome')">
         </ion-input>
         @if (campoInvalido('nome')) {
         <p class="erro-campo">Informe seu nome.</p>
         }
 
-        <ion-input type="email" formControlName="email" placeholder="Email" class="custom-input"
+        <label class="campo-rotulo" id="rotulo-cadastro-email" (click)="campoEmail.setFocus()">E-mail</label>
+        <ion-input #campoEmail type="email" formControlName="email" placeholder="voce@exemplo.com" class="custom-input"
+          aria-labelledby="rotulo-cadastro-email" autocomplete="email"
           [class.campo-invalido]="campoInvalido('email')">
         </ion-input>
         @if (campoInvalido('email')) {
         <p class="erro-campo">Informe um email em um formato válido (ex.: nome&#64;exemplo.com).</p>
         }
 
+        <label class="campo-rotulo" id="rotulo-cadastro-senha" (click)="campoSenha.setFocus()">Senha</label>
         <div class="senha-container">
-          <ion-input [type]="mostrarSenha ? 'text' : 'password'" formControlName="senha" placeholder="Senha"
+          <ion-input #campoSenha [type]="mostrarSenha ? 'text' : 'password'" formControlName="senha" placeholder="Entre 8 e 72 caracteres"
+            aria-labelledby="rotulo-cadastro-senha"
             class="custom-input senha-input" [class.campo-invalido]="campoInvalido('senha')"
             autocomplete="new-password">
           </ion-input>

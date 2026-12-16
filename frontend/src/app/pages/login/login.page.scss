@@ -307,3 +307,20 @@
     padding: 4px 0;
     font-size: 13px;
 }
+
+// rótulo fixo acima de cada campo (o placeholder some quando a pessoa digita)
+.campo-rotulo {
+    display: block;
+    margin: 0 0 6px 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--app-text-soft);
+    cursor: pointer;
+}
+
+// no celular o botão já diz "Entrar"; o título só aparece no computador, ao lado da apresentação
+@media (max-width: 991.98px) {
+    .so-computador {
+        display: none;
+    }
+}

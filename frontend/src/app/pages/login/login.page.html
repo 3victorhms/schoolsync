@@ -23,19 +23,23 @@
 
     <div class="form-area">
 
-      <h2>Entrar</h2>
+      <h2 class="so-computador">Entrar</h2>
 
       <form [formGroup]="formGroup" (ngSubmit)="autenticar()">
 
-        <ion-input type="email" formControlName="login" placeholder="Email" class="custom-input"
+        <label class="campo-rotulo" id="rotulo-login-email" (click)="campoEmail.setFocus()">E-mail</label>
+        <ion-input #campoEmail type="email" formControlName="login" placeholder="voce@exemplo.com" class="custom-input"
+          aria-labelledby="rotulo-login-email" autocomplete="email"
           [class.campo-invalido]="campoInvalido('login')">
         </ion-input>
         @if (campoInvalido('login')) {
         <p class="erro-campo">Informe um email em um formato válido (ex.: nome&#64;exemplo.com).</p>
         }
 
+        <label class="campo-rotulo" id="rotulo-login-senha" (click)="campoSenha.setFocus()">Senha</label>
         <div class="senha-container">
-          <ion-input [type]="mostrarSenha ? 'text' : 'password'" formControlName="senha" placeholder="Senha"
+          <ion-input #campoSenha [type]="mostrarSenha ? 'text' : 'password'" formControlName="senha" placeholder="Mínimo de 8 caracteres"
+            aria-labelledby="rotulo-login-senha"
             class="custom-input senha-input" [class.campo-invalido]="campoInvalido('senha')"
             autocomplete="current-password">
           </ion-input>

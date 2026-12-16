@@ -1,0 +1,43 @@
+:host {
+    display: inline-flex;
+}
+
+.botao {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--app-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+
+    ion-icon {
+        font-size: 20px;
+        color: var(--app-text);
+    }
+}
+
+.contador {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: var(--app-danger);
+    color: #0f1117;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// no tema claro o vermelho é mais escuro, então o número fica branco
+:host-context(body.tema-claro) .contador {
+    color: #ffffff;
+}

@@ -1,0 +1,6 @@
+<a class="botao" routerLink="/notificacao" [attr.aria-label]="rotulo">
+  <ion-icon name="notifications-outline" aria-hidden="true"></ion-icon>
+  @if (naoLidas > 0) {
+  <span class="contador" aria-hidden="true">{{ naoLidas > 9 ? '9+' : naoLidas }}</span>
+  }
+</a>

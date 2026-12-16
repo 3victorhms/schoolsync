@@ -27,6 +27,7 @@ import { SalaModel } from 'src/app/model/sala.model';
 import { SalaService } from 'src/app/services/sala.service';
 import { finalize } from 'rxjs';
 import { criarRecarregadorDeAba } from 'src/app/utils/recarregar-aba.util';
+import { BotaoNotificacoesComponent } from 'src/app/components/botao-notificacoes/botao-notificacoes.component';
 
 @Component({
   selector: 'app-salas',
@@ -34,6 +35,7 @@ import { criarRecarregadorDeAba } from 'src/app/utils/recarregar-aba.util';
   styleUrls: ['./salas.page.scss'],
   standalone: true,
   imports: [
+    BotaoNotificacoesComponent,
     IonContent,
     IonHeader,
     IonTitle,

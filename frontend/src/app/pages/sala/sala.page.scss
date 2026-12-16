@@ -796,3 +796,56 @@ ion-item.membro-item-host .membro-item {
         }
     }
 }
+
+// fim da aba Membros, só para o líder
+.zona-perigo {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid var(--app-danger);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    h3 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--app-danger);
+    }
+
+    p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--app-text-soft);
+    }
+
+    .excluir-sala {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid var(--app-danger);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--app-danger);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+
+        ion-icon {
+            font-size: 18px;
+        }
+
+        &:disabled {
+            opacity: .6;
+            cursor: default;
+        }
+    }
+}

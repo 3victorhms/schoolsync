@@ -10,7 +10,8 @@ import {
   IonIcon,
   IonRefresher,
   IonRefresherContent,
-  IonSpinner
+  IonSpinner,
+  IonButtons,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
@@ -51,6 +52,7 @@ import { formatarDataCurta } from 'src/app/utils/data.util';
 import { AtividadeItemComponent } from 'src/app/components/atividade-item/atividade-item.component';
 import { labelPontos } from 'src/app/utils/pontos.util';
 import { criarRecarregadorDeAba } from 'src/app/utils/recarregar-aba.util';
+import { BotaoNotificacoesComponent } from 'src/app/components/botao-notificacoes/botao-notificacoes.component';
 
 @Component({
   selector: 'app-caderno',
@@ -58,6 +60,8 @@ import { criarRecarregadorDeAba } from 'src/app/utils/recarregar-aba.util';
   styleUrls: ['./caderno.page.scss'],
   standalone: true,
   imports: [
+    IonButtons,
+    BotaoNotificacoesComponent,
     IonContent,
     IonHeader,
     IonTitle,

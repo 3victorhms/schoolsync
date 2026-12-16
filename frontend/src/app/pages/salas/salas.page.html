@@ -1,8 +1,8 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>Salas</ion-title>
-    @if (carregando || salas.length > 0) {
     <ion-buttons slot="end">
+      @if (carregando || salas.length > 0) {
       <ion-button fill="outline" class="entrar-btn" routerLink="/entrar-sala">
         <ion-icon name="log-in-outline" slot="start"></ion-icon>
         Entrar
@@ -10,8 +10,9 @@
       <ion-button fill="solid" class="criar-btn" routerLink="/add-sala" aria-label="Criar sala">
         <ion-icon name="add" slot="icon-only"></ion-icon>
       </ion-button>
+      }
+      <app-botao-notificacoes class="oculto-no-computador"></app-botao-notificacoes>
     </ion-buttons>
-    }
   </ion-toolbar>
 </ion-header>
 
