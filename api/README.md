@@ -125,6 +125,15 @@ node scripts/popular-dados-demo.mjs --senha SENHA_DO_LIDER
 
 Por padrão ele usa a API publicada; para a API local, acrescente `--api http://localhost:8080`. Se a sala DS3 já existir, o script para sem duplicar nada.
 
+Para a apresentação existe também o `scripts/popular-sala-apresentacao.mjs`, que monta a sala "DS3" com a turma inteira (29 alunos), as 12 matérias do horário e os 4 bimestres (20, 30, 20 e 30 pontos): 99 atividades (algumas ainda por vir), caderno de cada aluno, 11 grupos com tarefas, comentários e o boletim de cada aluno, com notas diferentes para cada um. As contas dos colegas usam `primeiro.ultimo@example.com` e a senha `schoolsync123`. Como o `popular-dados-demo.mjs` também cria uma sala "DS3", use `--sala` para dar outro nome se o líder já tiver a do outro script.
+
+```bash
+node scripts/popular-sala-apresentacao.mjs --verificar          # confere os dados sem chamar a API
+node scripts/popular-sala-apresentacao.mjs --senha SENHA_DO_LIDER
+```
+
+São umas 3.300 requisições, então na API do Render leva alguns minutos.
+
 Para ter uma conta de cada perfil, troque as duas senhas no começo de `scripts/contas-admin-e-usuario.sql` e rode o arquivo no editor SQL do Neon: ele cria `vhadmin@gmail.com` (ADMIN) e `vhusuario@gmail.com` (USUARIO). O script não roda enquanto as senhas não forem trocadas, e elas não devem ir para o repositório. O primeiro admin só pode ser criado pelo banco, de propósito. Depois disso, um ADMIN promove ou rebaixa outras contas por `PUT /admin/usuarios/{id}/perfil` com `{"perfil": "ADMIN"}` ou `{"perfil": "USUARIO"}` (ou pelo botão no painel do administrador do app). Ninguém pode mudar o próprio perfil.
 
 ## Insomnia
