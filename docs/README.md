@@ -31,6 +31,7 @@ As 17 tabelas do PostgreSQL com tipos, chaves e restrições. As linhas usam a n
 
 | Arquivo | O que é |
 | --- | --- |
+| [`documentacao-schoolsync.pdf`](documentacao-schoolsync.pdf) | Documentação completa do software: requisitos, regras de negócio, casos de uso, arquitetura e dicionário de dados. |
 | `schoolsync.dbml` | Modelo do banco em DBML, com uma nota em cada coluna. Abre no [dbdiagram.io](https://dbdiagram.io). |
 | `schoolsync.sql` | O mesmo modelo em SQL do PostgreSQL, gerado a partir do DBML. |
 | `*.drawio` | Os diagramas editáveis no draw.io: abra o arquivo em [app.diagrams.net](https://app.diagrams.net) ou na extensão Draw.io Integration do VS Code. Depois de editar, exporte o PNG de novo. |
